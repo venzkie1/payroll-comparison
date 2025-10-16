@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ceb">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payroll Comparison - HR vs System</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: #f8f9fa;
+      color: #222;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 1.8rem;
+    }
+
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+      padding: 20px;
+      flex: 1 1 350px;
+      max-width: 450px;
+    }
+
+    .card h2 {
+      font-size: 1.3rem;
+      margin-bottom: 15px;
+      color: #007bff;
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      margin: 6px 0;
+    }
+
+    .row span:first-child {
+      font-weight: 500;
+    }
+
+    .highlight {
+      background: #e9f7ef;
+      border-left: 4px solid #28a745;
+      padding: 10px;
+      border-radius: 8px;
+      margin-top: 10px;
+    }
+
+    .explanation {
+      margin-top: 25px;
+      background: #fff3cd;
+      border-left: 5px solid #ffc107;
+      padding: 15px;
+      border-radius: 10px;
+      max-width: 950px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>📊 Payroll Comparison: HR Explanation vs Payroll System</h1>
+
+  <div class="container">
+    <!-- Payroll System Side -->
+    <div class="card">
+      <h2>🧾 Payroll System (Actual Payslip)</h2>
+      <div class="row"><span>Basic Pay:</span><span>₱6,250.00</span></div>
+      <div class="row"><span>LWOP Deduction:</span><span>−₱5,333.33</span></div>
+      <div class="row"><span>Night Diff Pay:</span><span>₱41.67</span></div>
+      <div class="row"><span>Non-Taxable Allowance:</span><span>₱1,000.00</span></div>
+      <hr>
+      <div class="row"><strong>Gross/Net Pay:</strong><strong>₱1,958.34</strong></div>
+
+      <div class="highlight">
+        ➤ Base computation gikan sa payroll system mismo.  
+        Gi-minus nila ang ₱5,333.33 nga daw para sa mga wala pa natrabaho nga adlaw.  
+        Pero kung tan-awon, murag ₱416.67/day ra ang gibayad sa actual duty days.
+      </div>
+    </div>
+
+    <!-- HR Side -->
+    <div class="card">
+      <h2>💼 HR Explanation (According to Them)</h2>
+      <div class="row"><span>Monthly Basic + Allowance:</span><span>₱14,500</span></div>
+      <div class="row"><span>Yearly Total:</span><span>₱174,000</span></div>
+      <div class="row"><span>Divided by 261 working days:</span><span>₱666.67/day</span></div>
+      <div class="row"><span>8 days not worked × ₱666.67:</span><span>₱5,333.33</span></div>
+      <div class="row"><span>₱6,250 − ₱5,333.33:</span><span>₱916.67</span></div>
+      <div class="row"><span>+ ₱1,000 allowance + ₱41.67 ND:</span><span>₱1,958.34</span></div>
+
+      <div class="highlight">
+        ➤ HR gigamit ang ₱666.67/day rate (giapil ang allowance sa kwenta)  
+        ug gikuha ang ₱5,333.33 nga deduction. Pero kung mao ni ilang base rate,  
+        dapat ang 3 ka adlaw nga trabaho kay ₱666.67 × 3 = ₱2,000.01 unta.
+      </div>
+    </div>
+  </div>
+
+  <div class="explanation">
+    ⚠️ <strong>Detailed Summary sa Inconsistency:</strong><br><br>
+
+    <strong>1️⃣ Sa HR side:</strong><br>
+    Gi-base nila ang deduction sa ₱666.67/day nga rate.  
+    Mao nang ilang gi-minus nga ₱5,333.33 (8 days × ₱666.67).  
+    Pero kung mao na gyud ilang rate, ang 3 ka adlaw nga trabaho unta dapat ₱2,000.01.  
+    Apan ang gibayad lang sa payslip kay ₱1,958.34 ra — murag kulang gamay.  
+
+    <br><br><strong>2️⃣ Sa Payslip side:</strong><br>
+    Kung i-minus nato ang ₱5,333.33 sa ₱6,250, makuha nato ang ₱916.67.  
+    Unya kung i-divide nato ang ₱6,250 sa 15 days (half month),  
+    mugawas nga ₱416.67/day ra ilang gibasehan.  
+    Mao nang murag ₱416.67/day lang ang rate sa actual system computation,  
+    dili ₱666.67/day nga giingon sa HR.  
+
+    <br><br><strong>3️⃣ Sa Allowance:</strong><br>
+    Ang ₱1,000 nga non-taxable allowance giapil nila sa total pay computation.  
+    Pero dapat unta, ang allowance kay i-add lang <em>human sa basic pay computation</em>  
+    ug dili unta apilon sa daily rate.  
+
+    <br><br><strong>✅ Summary sa Sayop:</strong><br>
+    - HR side: ₱666.67/day base, giapil ang allowance sa kwenta  
+    - Payroll system: ₱416.67/day base, allowance gi-add diretso  
+    - Dili pareho ang rate nga gi-minus ug ang rate nga gibayad  
+    - Mao nang murag <strong>below minimum wage</strong> ug <strong>confusing</strong> ang final pay ₱1,958.34  
+
+    <br><br>
+    🔍 <em>Conclusion:</em>  
+    Ang HR ug system pareho’g nagamit sa ₱666.67/day sa deduction,  
+    pero lahi ilang gibasehan sa actual pay.  
+    Dapat kung ₱666.67/day ilang gigamit sa pag-minus,  
+    mao pud unta ang i-apply sa pagkwenta sa actual 3 working days.
+  </div>
+
+</body>
+</html>
